@@ -27,6 +27,9 @@ jobs:
     runs-on: ubuntu-24.04
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Download GitHub Release Assets & Notes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,10 +42,10 @@ jobs:
           mkdir -p release_assets
 
           # Download all APKs attached to the GitHub release
-          gh release download "$TAG" --pattern "*.apk" --dir release_assets
+          gh release download "$TAG" --repo "${{ github.repository }}" --pattern "*.apk" --dir release_assets
 
           # Extract the exact generated release notes from GitHub
-          gh release view "$TAG" --json body --jq '.body' > RELEASE_NOTES.md
+          gh release view "$TAG" --repo "${{ github.repository }}" --json body --jq '.body' > RELEASE_NOTES.md
 
       - name: Create or Update Codeberg Release
         env:
