@@ -17,7 +17,9 @@ data class AuthUiState(
     val needsProfileSetup: Boolean = false,
     val profileComplete: Boolean = false,
     val userProfile: UserProfile? = null,
-    val showCheckEmailDialog: Boolean = false
+    val showCheckEmailDialog: Boolean = false,
+    val passwordResetEmailSent: Boolean = false,
+    val passwordUpdated: Boolean = false
 )
 
 class AuthViewModel(
@@ -94,6 +96,48 @@ class AuthViewModel(
                         isSignedIn = true,
                         needsProfileSetup = currentUser?.username?.isBlank() ?: false,
                         userProfile = currentUser
+                    )
+                }
+                .onFailure { e ->
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        error = sanitizeAuthError(e.message)
+                    )
+                }
+        }
+    }
+
+    fun sendPasswordResetEmail(email: String) {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = true, error = null)
+            authRepository.sendPasswordResetEmail(email)
+                .onSuccess {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        passwordResetEmailSent = true
+                    )
+                }
+                .onFailure { e ->
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        error = sanitizeAuthError(e.message)
+                    )
+                }
+        }
+    }
+
+    fun dismissPasswordResetEmailSent() {
+        _uiState.value = _uiState.value.copy(passwordResetEmailSent = false)
+    }
+
+    fun updatePassword(newPassword: String) {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = true, error = null)
+            authRepository.updatePassword(newPassword)
+                .onSuccess {
+                    _uiState.value = _uiState.value.copy(
+                        isLoading = false,
+                        passwordUpdated = true
                     )
                 }
                 .onFailure { e ->

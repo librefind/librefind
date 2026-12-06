@@ -52,6 +52,13 @@ class ErrorUtilsTest {
     }
 
     @Test
+    fun `sanitizeAuthError returns correct message for email confirmation failure`() {
+        val error = Exception("Error sending confirmation email: unexpected_failure")
+        val result = ErrorUtils.sanitizeAuthError(error)
+        assertEquals("Failed to send confirmation email. Please try again later", result)
+    }
+
+    @Test
     fun `sanitizeAuthError returns default message for unknown error`() {
         val error = Exception("Something went wrong")
         val result = ErrorUtils.sanitizeAuthError(error)

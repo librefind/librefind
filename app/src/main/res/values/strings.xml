@@ -65,6 +65,18 @@
     <string name="auth_check_email_title">Check Your Email</string>
     <string name="auth_check_email_message">We\'ve sent a verification link to your email address. Please verify your email before signing in.</string>
     <string name="auth_go_to_sign_in">Go to Sign In</string>
+    <string name="auth_forgot_password">Forgot password?</string>
+    <string name="auth_reset_password_title">Reset Password</string>
+    <string name="auth_reset_password_message">Enter a new password for your account.</string>
+    <string name="auth_new_password">New password</string>
+    <string name="auth_confirm_password">Confirm new password</string>
+    <string name="auth_passwords_do_not_match">Passwords do not match</string>
+    <string name="auth_reset_password_button">Set New Password</string>
+    <string name="auth_reset_password_waiting">Waiting for the secure session from your email link…</string>
+    <string name="auth_reset_email_sent_title">Check Your Email</string>
+    <string name="auth_reset_email_sent_message">We\'ve sent a password reset link to your email address. Open it on this device to choose a new password.</string>
+    <string name="auth_back_to_sign_in">Back to sign in</string>
+    <string name="auth_ok">OK</string>
     <!-- Profile Setup -->
     <string name="setup_title">Set Up Profile</string>
     <string name="setup_choose_username">Choose a Username</string>
