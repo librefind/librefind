@@ -1,0 +1,7 @@
+- Added an offline catalog so app classification and alternative matching work offline
+- Faster alternative lookups and improved app classification
+- Fixed FOSS apps installed from app stores being incorrectly flagged as proprietary
+- Added a Codeberg issues link in Settings
+- Added password reset from the sign-in screen
+- Updated translations for many languages
+- The contribution guide now opens librefind.net/contributing
