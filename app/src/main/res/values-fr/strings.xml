@@ -381,7 +381,7 @@
     <string name="gauge_level_sovereign">Souverain</string>
     <string name="settings_auto_update_title">Mises à jour automatiques</string>
     <string name="signing_key_already_submitted">Déjà envoyée ✓</string>
-    <string name="gauge_level_captured_label">Captif (&lt;40 %)</string>
+    <string name="gauge_level_captured_label">Captif (moins de 40 %)</string>
     <string name="gauge_level_transitioning">En transition</string>
     <string name="settings_bg_notifications_title">Notifications en arrière-plan</string>
     <string name="submission_details_title">Détails de la soumission</string>
@@ -433,7 +433,7 @@
     <string name="cd_loading">Chargement</string>
     <string name="submission_detail_repo_url">URL du dépôt</string>
     <string name="gauge_dialog_levels">Niveaux :</string>
-    <string name="gauge_level_sovereign_label">Souverain (80 %+)</string>
+    <string name="gauge_level_sovereign_label">Souverain (à partir de 80 %)</string>
     <string name="update_available_content">La version %1$s de LibreFind est disponible !</string>
     <string name="community_clear">Effacer</string>
     <string name="cd_unlink">Dissocier</string>
