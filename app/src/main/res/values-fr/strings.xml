@@ -29,7 +29,7 @@
     <string name="alt_detail_report_broken_link">Lien cassé</string>
     <string name="alt_detail_report_details">Détails (facultatif)</string>
     <string name="alt_detail_report_error">Échec de l’envoi du signalement</string>
-    <string name="alt_detail_report_malware">Logiciel malveillant</string>
+    <string name="alt_detail_report_malware">Maliciel</string>
     <string name="alt_detail_report_not_foss">Pas FOSS</string>
     <string name="alt_detail_report_other">Autre</string>
     <string name="alt_detail_report_prompt">Quel est le problème avec cette recommandation ?</string>
@@ -172,7 +172,7 @@
     <string name="privacy_bullet_user_email">Nom d’utilisateur et e-mail : pour vous identifier et prévenir le spam.</string>
     <string name="privacy_intro">La présente politique de confidentialité décrit comment LibreFind (« nous ») collecte, utilise et divulgue vos informations lorsque vous utilisez notre application mobile (le « Service »).</string>
     <string name="privacy_last_updated">Dernière mise à jour : 10 février 2026</string>
-    <string name="privacy_note_app_names">Remarque : nous envoyons les noms de paquets des applications installées sur votre appareil à nos serveurs uniquement à des fins de classification (déterminer le statut FOSS ou propriétaire). Nous ne stockons ni ne journalisons ces noms de paquets au-delà de ce qui est nécessaire à la requête.</string>
+    <string name="privacy_note_app_names">Remarque : nous envoyons les noms de paquets des applications installées sur votre appareil à nos serveurs uniquement à des fins de classification (déterminer le statut FOSS ou propriétaire). Nous ne stockons pas ces noms de paquets et ne les consignons pas dans les journaux au-delà de ce qui est nécessaire à la requête.</string>
     <string name="privacy_section_1">1. Informations que nous collectons</string>
     <string name="privacy_section_1_desc">Nous collectons le minimum de données nécessaire à la fourniture de nos services.</string>
     <string name="privacy_section_2">2. Utilisation de vos informations</string>
@@ -214,7 +214,7 @@
     <string name="settings_account">Compte</string>
     <string name="settings_account_deleted_message">Votre compte a bien été supprimé.</string>
     <string name="settings_account_deleted_title">Compte supprimé</string>
-    <string name="settings_browse_pending_desc">Aidez à modérer les contributions de la communauté.</string>
+    <string name="settings_browse_pending_desc">Aidez-nous à modérer les contributions de la communauté.</string>
     <string name="settings_browse_pending_title">Parcourir les soumissions en attente</string>
     <string name="settings_cache_management">Gestion du cache</string>
     <string name="settings_cache_size">Taille du cache des icônes</string>
@@ -519,7 +519,7 @@
     <string name="update_available_title">Mise à jour disponible</string>
     <string name="gauge_dialog_proprietary_apps">Applications propriétaires</string>
     <string name="cd_app_icon">Icône de l’application</string>
-    <string name="settings_clear_classification_message">Cela videra les résultats de classification mis en cache. Ils seront récupérés à nouveau lors du prochain scan.</string>
+    <string name="settings_clear_classification_message">Cela videra les résultats de classification mis en cache. Ils seront récupérés à nouveau lors de la prochaine analyse.</string>
     <string name="approved">Approuvée</string>
     <string name="auth_forgot_password">Mot de passe oublié ?</string>
     <string name="auth_reset_password_title">Réinitialiser le mot de passe</string>
