@@ -23,6 +23,7 @@ sealed class Route(val route: String) {
     }
 
     data object Auth : Route("auth")
+    data object ResetPassword : Route("reset_password")
     data object ProfileSetup : Route("profile_setup")
     data object Submit :
         Route("submit?appName={appName}&packageName={packageName}&type={type}&submissionId={submissionId}&proprietaryTarget={proprietaryTarget}") {

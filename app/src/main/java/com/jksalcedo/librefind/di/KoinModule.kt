@@ -29,6 +29,7 @@ import com.jksalcedo.librefind.domain.usecase.SubmitProposalUseCase
 import com.jksalcedo.librefind.domain.usecase.SubmitSigningKeyVoteUseCase
 import com.jksalcedo.librefind.domain.usecase.UpdateSubmissionUseCase
 import com.jksalcedo.librefind.ui.auth.AuthViewModel
+import com.jksalcedo.librefind.ui.auth.PasswordRecoveryManager
 import com.jksalcedo.librefind.ui.community.CommunitySubmissionsViewModel
 import com.jksalcedo.librefind.ui.community.LeaderboardViewModel
 import com.jksalcedo.librefind.ui.correction.SuggestCorrectionViewModel
@@ -61,6 +62,7 @@ val appModule = module {
     single(named("Default")) { Dispatchers.Default }
 
     single { PreferencesManager(androidContext()) }
+    single { PasswordRecoveryManager() }
     single { InventorySource(androidContext(), get()) }
     single { PackageNameHeuristicsDb() }
     single { SignerFeedDataStore(androidContext(), get()) }

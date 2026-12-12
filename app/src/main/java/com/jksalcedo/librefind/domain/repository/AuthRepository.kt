@@ -8,6 +8,8 @@ interface AuthRepository {
 
     suspend fun signUp(email: String, password: String, username: String): Result<Unit>
     suspend fun signIn(email: String, password: String): Result<Unit>
+    suspend fun sendPasswordResetEmail(email: String): Result<Unit>
+    suspend fun updatePassword(newPassword: String): Result<Unit>
     suspend fun signInWithGithub(): Result<Unit>
     suspend fun signInAnonymously(): Result<Unit>
     suspend fun signOut()

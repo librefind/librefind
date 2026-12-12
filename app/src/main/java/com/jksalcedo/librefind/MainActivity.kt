@@ -9,12 +9,19 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -22,26 +29,20 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.jksalcedo.librefind.ui.auth.AuthViewModel
-import com.jksalcedo.librefind.ui.navigation.NavGraph
-import com.jksalcedo.librefind.ui.navigation.Route
-import com.jksalcedo.librefind.ui.theme.LibreFindTheme
-import com.jksalcedo.librefind.data.local.PreferencesManager
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.work.Constraints
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
+import com.jksalcedo.librefind.data.local.PreferencesManager
+import com.jksalcedo.librefind.ui.auth.AuthViewModel
+import com.jksalcedo.librefind.ui.auth.PasswordRecoveryManager
+import com.jksalcedo.librefind.ui.navigation.NavGraph
+import com.jksalcedo.librefind.ui.navigation.Route
+import com.jksalcedo.librefind.ui.theme.LibreFindTheme
 import com.jksalcedo.librefind.worker.CatalogSyncScheduler
 import com.jksalcedo.librefind.worker.NotificationWorker
 import com.jksalcedo.librefind.worker.SignerFeedWorker
-import java.util.concurrent.TimeUnit
 import io.github.jan.supabase.SupabaseClient
 import io.github.jan.supabase.auth.handleDeeplinks
 import kotlinx.coroutines.Dispatchers
@@ -49,10 +50,14 @@ import kotlinx.coroutines.launch
 import org.koin.android.ext.android.inject
 import org.koin.androidx.compose.koinViewModel
 import org.woheller69.freeDroidWarn.FreeDroidWarn
+import java.util.concurrent.TimeUnit
 
 class MainActivity : AppCompatActivity() {
 
     private val supabase: SupabaseClient by inject()
+    private val passwordRecoveryManager: PasswordRecoveryManager by inject()
+
+    private var handledRecoveryLink: String? = null
 
     private val requestPermissionLauncher = registerForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
@@ -65,9 +70,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        lifecycleScope.launch(Dispatchers.IO) {
-            supabase.handleDeeplinks(intent)
-        }
+        handledRecoveryLink = savedInstanceState?.getString(KEY_HANDLED_RECOVERY_LINK)
+
+        handleAuthDeepLink(intent)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             if (androidx.core.content.ContextCompat.checkSelfPermission(
@@ -94,6 +99,15 @@ class MainActivity : AppCompatActivity() {
                 val currentRoute = navBackStackEntry?.destination?.route
                 val authViewModel: AuthViewModel = koinViewModel()
                 val authState by authViewModel.uiState.collectAsState()
+                val isRecoveringPassword by passwordRecoveryManager.isRecovering.collectAsState()
+
+                LaunchedEffect(isRecoveringPassword, authState.isSignedIn) {
+                    if (isRecoveringPassword && authState.isSignedIn) {
+                        navController.navigate(Route.ResetPassword.route) {
+                            launchSingleTop = true
+                        }
+                    }
+                }
 
                 val showBottomBar =
                     currentRoute == Route.Dashboard.route || currentRoute == Route.Discover.route || currentRoute == Route.Community.route
@@ -216,7 +230,10 @@ class MainActivity : AppCompatActivity() {
                     }
                 ) { innerPadding ->
                     Box(modifier = Modifier.padding(bottom = innerPadding.calculateBottomPadding())) {
-                        NavGraph(navController = navController)
+                        NavGraph(
+                            navController = navController,
+                            passwordRecoveryManager = passwordRecoveryManager
+                        )
                     }
                 }
             }
@@ -225,15 +242,47 @@ class MainActivity : AppCompatActivity() {
 
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
+        handleAuthDeepLink(intent)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_HANDLED_RECOVERY_LINK, handledRecoveryLink)
+    }
+
+    private fun handleAuthDeepLink(intent: android.content.Intent?) {
+        if (intent == null) return
         lifecycleScope.launch(Dispatchers.IO) {
-            supabase.handleDeeplinks(intent)
+            supabase.handleDeeplinks(
+                intent,
+                onSessionSuccess = {
+                    if (isPasswordRecoveryLink(intent)) {
+                        val link = intent.dataString
+                        if (link != handledRecoveryLink) {
+                            handledRecoveryLink = link
+                            passwordRecoveryManager.start()
+                        }
+                    }
+                }
+            )
         }
+    }
+
+    private fun isPasswordRecoveryLink(intent: android.content.Intent): Boolean {
+        val data = intent.data ?: return false
+        if (data.scheme != "librefind" || data.host != "login-callback") return false
+
+        // Implicit flow puts the parameters in the fragment, PKCE in the query string.
+        return data.fragment?.contains("type=recovery") == true ||
+                data.getQueryParameter("type") == "recovery"
     }
 
     override fun onResume() {
         super.onResume()
-        lifecycleScope.launch(Dispatchers.IO) {
-            supabase.handleDeeplinks(intent)
-        }
+        handleAuthDeepLink(intent)
+    }
+
+    companion object {
+        private const val KEY_HANDLED_RECOVERY_LINK = "handled_recovery_link"
     }
 }
