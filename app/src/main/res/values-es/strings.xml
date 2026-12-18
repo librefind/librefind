@@ -518,7 +518,19 @@
     <string name="logs_cleared">Bitácoras locales purgadas</string>
     <string name="community_info_description">Esta pantalla muestra las propuestas pendientes de la comunidad de LibreFind. Cualquiera puede proponer una nueva alternativa de software libre o denunciar una aplicación propietaria. Las propuestas son revisadas por los administradores y la comunidad mediante votos positivos y negativos antes de ser añadidas a la base de datos.</string>
     <string name="settings_codeberg_issues">Incidencia Codeberg</string>
-    <string name="privacy_view_online"></string>
-    <string name="settings_web_community"></string>
-    <string name="settings_web_community_desc"></string>
+    <string name="privacy_view_online">Vista de normativa de privacidad en conexión</string>
+    <string name="settings_web_community">Sitio web comunitario</string>
+    <string name="settings_web_community_desc">Revise la cola de la comunidad en su navegador.</string>
+    <string name="auth_forgot_password">¿Olvidaste la contraseña?</string>
+    <string name="auth_reset_password_title">Restablecer Contraseña</string>
+    <string name="auth_reset_password_message">Introduzca una contraseña nueva para su cuenta.</string>
+    <string name="auth_new_password">Contraseña nueva</string>
+    <string name="auth_confirm_password">Confirmar contraseña nueva</string>
+    <string name="auth_passwords_do_not_match">La contraseña no coincide</string>
+    <string name="auth_reset_password_button">Establecer Contraseña Nueva</string>
+    <string name="auth_reset_password_waiting">Espere a la sesión segura de su enlace de correo-e…</string>
+    <string name="auth_reset_email_sent_title">Comprobar Tu Correo-e</string>
+    <string name="auth_reset_email_sent_message">Te hemos enviado un restablecimiento de contraseña a su dirección de correo-e. Ábralo en este dispositivo para elegir una contraseña nueva.</string>
+    <string name="auth_back_to_sign_in">Volver a inicio de sesión</string>
+    <string name="auth_ok">Aceptar</string>
 </resources>
