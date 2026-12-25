@@ -37,6 +37,10 @@ object ErrorUtils {
             message.contains("email not confirmed", ignoreCase = true) ->
                 "Please verify your email before signing in"
 
+            message.contains("unexpected_failure", ignoreCase = true) ||
+                    message.contains("confirmation email", ignoreCase = true) ->
+                "Failed to send confirmation email. Please try again later"
+
             else -> {
                 val cleanMessage = message
                     .substringBefore("Code:")

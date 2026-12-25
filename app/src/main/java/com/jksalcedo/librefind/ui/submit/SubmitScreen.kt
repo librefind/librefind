@@ -46,7 +46,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -61,6 +60,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jksalcedo.librefind.R
 import com.jksalcedo.librefind.domain.model.Alternative
 import com.jksalcedo.librefind.domain.model.SubmissionType
@@ -311,13 +311,13 @@ fun SubmitContent(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 val uriHandler = LocalUriHandler.current
-                TextButton(onClick = { uriHandler.openUri("https://github.com/jksalcedo/librefind/wiki/How-to-Contribute") }) {
+                TextButton(onClick = { uriHandler.openUri("https://librefind.net/contributing/") }) {
                     Text(
                         stringResource(R.string.submit_contribution_guide),
                         style = MaterialTheme.typography.labelMedium
                     )
                 }
-                TextButton(onClick = { uriHandler.openUri("https://librefind-submission.web.app") }) {
+                TextButton(onClick = { uriHandler.openUri("https://librefind.net/submit") }) {
                     Text(
                         stringResource(R.string.web_submission),
                         style = MaterialTheme.typography.labelMedium

@@ -7,37 +7,40 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.compose.runtime.getValue
 import com.jksalcedo.librefind.ui.auth.AuthScreen
 import com.jksalcedo.librefind.ui.auth.AuthViewModel
+import com.jksalcedo.librefind.ui.auth.PasswordRecoveryManager
 import com.jksalcedo.librefind.ui.auth.ProfileSetupScreen
+import com.jksalcedo.librefind.ui.auth.ResetPasswordScreen
 import com.jksalcedo.librefind.ui.community.CommunitySubmissionsScreen
 import com.jksalcedo.librefind.ui.community.LeaderboardScreen
+import com.jksalcedo.librefind.ui.correction.SuggestCorrectionScreen
 import com.jksalcedo.librefind.ui.dashboard.DashboardScreen
-import org.koin.androidx.compose.koinViewModel
 import com.jksalcedo.librefind.ui.details.AlternativeDetailScreen
 import com.jksalcedo.librefind.ui.details.DetailsScreen
 import com.jksalcedo.librefind.ui.discover.DiscoverScreen
 import com.jksalcedo.librefind.ui.mysubmissions.MySubmissionsScreen
+import com.jksalcedo.librefind.ui.profile.ProfileScreen
 import com.jksalcedo.librefind.ui.reports.MyReportsScreen
 import com.jksalcedo.librefind.ui.reports.ReportScreen
-import com.jksalcedo.librefind.ui.correction.SuggestCorrectionScreen
-import com.jksalcedo.librefind.ui.profile.ProfileScreen
 import com.jksalcedo.librefind.ui.settings.IgnoredAppsScreen
 import com.jksalcedo.librefind.ui.signingkey.SigningKeyVoteScreen
 import com.jksalcedo.librefind.ui.submit.SubmitScreen
+import org.koin.androidx.compose.koinViewModel
 
 private const val NAV_DURATION = 300
 
 @Composable
 fun NavGraph(
-    navController: NavHostController
+    navController: NavHostController,
+    passwordRecoveryManager: PasswordRecoveryManager
 ) {
     NavHost(
         navController = navController,
@@ -182,6 +185,25 @@ fun NavGraph(
                         navController.navigate(Route.Submit.createRoute()) {
                             popUpTo(Route.Auth.route) { inclusive = true }
                         }
+                    }
+                }
+            )
+        }
+
+        composable(Route.ResetPassword.route) {
+            ResetPasswordScreen(
+                onDone = {
+                    passwordRecoveryManager.clear()
+                    navController.navigate(Route.Dashboard.route) {
+                        popUpTo(Route.Dashboard.route) { inclusive = false }
+                        launchSingleTop = true
+                    }
+                },
+                onCancel = {
+                    passwordRecoveryManager.clear()
+                    navController.navigate(Route.Dashboard.route) {
+                        popUpTo(Route.Dashboard.route) { inclusive = false }
+                        launchSingleTop = true
                     }
                 }
             )

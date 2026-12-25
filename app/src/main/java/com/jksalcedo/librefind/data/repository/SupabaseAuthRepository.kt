@@ -117,6 +117,16 @@ class SupabaseAuthRepository(
         }
     }
 
+    override suspend fun sendPasswordResetEmail(email: String): Result<Unit> = runCatching {
+        auth.resetPasswordForEmail(email, redirectUrl = "librefind://login-callback")
+    }
+
+    override suspend fun updatePassword(newPassword: String): Result<Unit> = runCatching {
+        auth.updateUser {
+            password = newPassword
+        }
+    }
+
     override suspend fun signInWithGithub(): Result<Unit> = runCatching {
         auth.signInWith(Github, redirectUrl = "librefind://login-callback")
     }

@@ -541,12 +541,12 @@ fun SettingsContent(
                 HorizontalDivider(modifier = Modifier.padding(horizontal = 20.dp))
                 PreferenceItem(
                     title = stringResource(R.string.settings_github_issues),
-                    onClick = { onOpenUri("https://codeberg.org/jksalcedo/librefind/issues") }
+                    onClick = { onOpenUri("https://codeberg.org/librefind/librefind/issues") }
                 )
                 HorizontalDivider(modifier = Modifier.padding(horizontal = 20.dp))
                 PreferenceItem(
                     title = stringResource(R.string.settings_github_issues),
-                    onClick = { onOpenUri("https://github.com/jksalcedo/librefind/issues") }
+                    onClick = { onOpenUri("https://github.com/librefind/librefind/issues") }
                 )
                 HorizontalDivider(modifier = Modifier.padding(horizontal = 20.dp))
                 PreferenceItem(
@@ -567,6 +567,12 @@ fun SettingsContent(
                     title = stringResource(R.string.settings_browse_pending_title),
                     subtitle = stringResource(R.string.settings_browse_pending_desc),
                     onClick = onCommunityClick
+                )
+                HorizontalDivider(modifier = Modifier.padding(horizontal = 20.dp))
+                PreferenceItem(
+                    title = stringResource(R.string.settings_web_community),
+                    subtitle = stringResource(R.string.settings_web_community_desc),
+                    onClick = { onOpenUri("https://librefind.net/community") }
                 )
             }
 
@@ -601,7 +607,7 @@ fun SettingsContent(
                 HorizontalDivider(modifier = Modifier.padding(horizontal = 20.dp))
                 PreferenceItem(
                     title = stringResource(R.string.settings_view_github),
-                    onClick = { onOpenUri("https://github.com/jksalcedo/librefind") }
+                    onClick = { onOpenUri("https://github.com/librefind/librefind") }
                 )
                 HorizontalDivider(modifier = Modifier.padding(horizontal = 20.dp))
                 PreferenceItem(
