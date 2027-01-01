@@ -515,8 +515,4 @@ m    <string name="action_reject">Ablehnen</string>
     <string name="pref_clear_logs_title">Protokolle löschen</string>
     <string name="logs_cleared">Lokale Protokolle gelöscht</string>
     <string name="signing_key_title">Signaturschlüssel übermitteln</string>
-    <string name="privacy_view_online"></string>
-    <string name="settings_web_community"></string>
-    <string name="settings_codeberg_issues"></string>
-    <string name="settings_web_community_desc"></string>
 </resources>

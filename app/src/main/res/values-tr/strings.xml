@@ -515,8 +515,4 @@
     <string name="logs_reset_default">Konumu sıfırla</string>
     <string name="pref_clear_logs_title">Günlükleri Temizle</string>
     <string name="logs_cleared">Yerel kayıtlar temizlendi</string>
-    <string name="privacy_view_online"></string>
-    <string name="settings_web_community"></string>
-    <string name="settings_codeberg_issues"></string>
-    <string name="settings_web_community_desc"></string>
 </resources>
