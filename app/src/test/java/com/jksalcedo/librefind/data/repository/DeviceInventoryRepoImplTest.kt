@@ -240,6 +240,75 @@ class DeviceInventoryRepoImplTest {
     }
 
     @Test
+    fun `scanAndClassify classifies build variant of catalog solution as FOSS`() = runTest {
+        // Arrange: CI/debug builds often append a suffix to the upstream package name.
+        val pkg = mockk<PackageInfo> {
+            packageName = "com.huanchengfly.tieba.post.ci"
+            applicationInfo = mockk { flags = 0; icon = 0 }
+        }
+        coEvery { localSource.getRawApps() } returns listOf(pkg)
+        every { localSource.getLabelFromInfo(any()) } returns "Tieba Lite CI"
+        every { localSource.getInstaller(any()) } returns "com.android.vending"
+        coEvery { cacheRepository.isCacheValid() } returns false
+        coEvery { cacheRepository.hasAnyCache() } returns false
+        coEvery { catalogRepository.getAllSolutionPackageNames() } returns
+                setOf("com.huanchengfly.tieba.post")
+
+        // Act
+        val result = repo.scanAndClassify().first()
+
+        // Assert
+        assertEquals(1, result.size)
+        assertEquals(AppStatus.FOSS, result[0].status)
+    }
+
+    @Test
+    fun `scanAndClassify does not treat arbitrary package suffix as catalog solution`() = runTest {
+        // Arrange
+        val pkg = mockk<PackageInfo> {
+            packageName = "com.huanchengfly.tieba.post.fake"
+            applicationInfo = mockk { flags = 0; icon = 0 }
+        }
+        coEvery { localSource.getRawApps() } returns listOf(pkg)
+        every { localSource.getLabelFromInfo(any()) } returns "Not the real app"
+        every { localSource.getInstaller(any()) } returns "com.android.vending"
+        coEvery { cacheRepository.isCacheValid() } returns false
+        coEvery { cacheRepository.hasAnyCache() } returns false
+        coEvery { catalogRepository.getAllSolutionPackageNames() } returns
+                setOf("com.huanchengfly.tieba.post")
+
+        // Act
+        val result = repo.scanAndClassify().first()
+
+        // Assert
+        assertEquals(1, result.size)
+        assertEquals(AppStatus.PROP, result[0].status)
+    }
+
+    @Test
+    fun `scanAndClassify classifies build variant of catalog target as PROP`() = runTest {
+        // Arrange
+        val pkg = mockk<PackageInfo> {
+            packageName = "com.catalog.target.beta"
+            applicationInfo = mockk { flags = 0; icon = 0 }
+        }
+        coEvery { localSource.getRawApps() } returns listOf(pkg)
+        every { localSource.getLabelFromInfo(any()) } returns "Target Beta"
+        every { localSource.getInstaller(any()) } returns null
+        coEvery { cacheRepository.isCacheValid() } returns false
+        coEvery { cacheRepository.hasAnyCache() } returns false
+        coEvery { catalogRepository.getAllTargetPackageNames() } returns
+                setOf("com.catalog.target")
+
+        // Act
+        val result = repo.scanAndClassify().first()
+
+        // Assert
+        assertEquals(1, result.size)
+        assertEquals(AppStatus.PROP, result[0].status)
+    }
+
+    @Test
     fun `scanAndClassify prefers catalog solution over catalog target`() = runTest {
         // Arrange
         val pkg = mockk<PackageInfo> {

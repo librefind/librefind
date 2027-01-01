@@ -57,6 +57,26 @@ class DeviceInventoryRepoImpl(
             return prefixes.any { prefix -> p.startsWith(prefix) }
         }
 
+        private val VARIANT_SUFFIXES = setOf(
+            "alpha", "beta", "canary", "ci", "debug", "dev", "fdroid",
+            "nightly", "oss", "play", "preview", "rc", "staging", "test"
+        )
+
+        private fun matchesPackageOrVariant(
+            packageName: String,
+            knownPackages: Set<String>
+        ): Boolean {
+            if (packageName in knownPackages) return true
+            val lowerPackage = packageName.lowercase(Locale.US)
+            return knownPackages.any { known ->
+                val lowerKnown = known.lowercase(Locale.US)
+                val prefix = "$lowerKnown."
+                if (!lowerPackage.startsWith(prefix)) return@any false
+                val suffix = lowerPackage.removePrefix(prefix)
+                suffix.split('.').all { it in VARIANT_SUFFIXES }
+            }
+        }
+
         private fun normalizeDigest(value: String): String = value.trim().lowercase(Locale.US)
     }
 
@@ -403,9 +423,10 @@ class DeviceInventoryRepoImpl(
 
         val isKnownSolution = try {
             cachedSolutionsSet.contains(packageName)
+                    || matchesPackageOrVariant(packageName, cachedSolutionsSet)
                     || cacheRepository.isSolutionCached(packageName)
-                    || packageName in solutionsSet
-                    || packageName in catalogSolutions
+                    || matchesPackageOrVariant(packageName, solutionsSet)
+                    || matchesPackageOrVariant(packageName, catalogSolutions)
         } catch (_: Exception) {
             false
         }
@@ -436,9 +457,11 @@ class DeviceInventoryRepoImpl(
 
         val isProprietary = try {
             cachedTargetsMap.containsKey(packageName) ||
+                    matchesPackageOrVariant(packageName, cachedTargetsMap.keys) ||
                     cacheRepository.isTargetCached(packageName) ||
                     proprietaryMap[packageName] == true ||
-                    packageName in catalogTargets
+                    matchesPackageOrVariant(packageName, proprietaryMap.filterValues { it }.keys) ||
+                    matchesPackageOrVariant(packageName, catalogTargets)
         } catch (_: Exception) {
             false
         }
