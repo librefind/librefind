@@ -229,7 +229,7 @@
     <string name="ignored_apps_restore">Restore</string>
     <!-- Privacy Policy Screen -->
     <string name="privacy_title">Privacy Policy for LibreFind</string>
-    <string name="privacy_last_updated">Last updated: February 10, 2026</string>
+    <string name="privacy_last_updated">Last updated: January 2, 2027</string>
     <string name="privacy_intro">This Privacy Policy describes how LibreFind (\"we\", \"us\", or \"our\") collects, uses, and discloses your information when you use our mobile application (the \"Service\").</string>
     <string name="privacy_agreement">By using the Service, you agree to the collection and use of information in accordance with this policy.</string>
     <string name="privacy_section_1">1. Information We Collect</string>
@@ -237,8 +237,8 @@
     <string name="privacy_subsection_1a">A. Device &amp; Usage Data (Anonymous)</string>
     <string name="privacy_subsection_1a_desc">When you scan your device, we collect the following anonymized data to generate your sovereignty score:</string>
     <string name="privacy_bullet_device_id">Device ID: A randomly generated unique identifier (UUID) stored locally on your device. This allows us to sync your preferences without tracking your real identity.</string>
-    <string name="privacy_bullet_app_stats">App Statistics: The total count of installed apps, count of FOSS (Free and Open Source Software) apps, count of proprietary apps, and count of unknown/unclassified apps.</string>
-    <string name="privacy_note_app_names">Note: We send your installed app package names to our servers solely for classification purposes (determining FOSS vs. proprietary status). We do not store or log these package names beyond what is necessary for the query.</string>
+    <string name="privacy_bullet_app_stats">App Statistics: The total count of installed apps, count of FOSS (Free and Open Source Software) apps, count of proprietary apps, count of unknown/unclassified apps, and count of PWAs. These statistics contain only numbers — no app names or package names are included.</string>
+    <string name="privacy_note_app_names">Note: To classify apps, we query our servers with your installed app package names (determining FOSS vs. proprietary status). Those package names are not stored in or linked to your scan statistics, and we do not log them beyond what is necessary for the query.</string>
     <string name="privacy_bullet_app_version">App Version: The version of LibreFind you are using.</string>
     <string name="privacy_subsection_1b">B. Account Data (Optional)</string>
     <string name="privacy_subsection_1b_desc">If you choose to create an account to contribute alternatives or sync data, we collect:</string>
@@ -579,6 +579,7 @@
     <!-- Network Consent -->
     <string name="network_consent_title">Allow Background Checks</string>
     <string name="network_consent_message">LibreFind can automatically check for community notifications and refresh trusted ROM signers in the background. This requires internet access.\n\nDo you wish to opt-in to automatic background network usage?\n\nYou can change this later in Settings.</string>
+    <string name="network_consent_privacy_notice">When you scan your device, LibreFind reports anonymous statistics: only the total number of apps and the counts for FOSS, proprietary, unknown, and PWA apps, linked to a random device ID and your LibreFind app version. No app names or package names are included in these statistics.</string>
     <string name="network_consent_opt_in">Opt-In</string>
     <string name="network_consent_disable">Disable</string>
 

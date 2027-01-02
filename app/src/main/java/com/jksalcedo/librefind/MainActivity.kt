@@ -121,7 +121,13 @@ class MainActivity : AppCompatActivity() {
                             // Force explicit decision
                         },
                         title = { Text(stringResource(R.string.network_consent_title)) },
-                        text = { Text(stringResource(R.string.network_consent_message)) },
+                        text = {
+                            Text(
+                                stringResource(R.string.network_consent_message) +
+                                        "\n\n" +
+                                        stringResource(R.string.network_consent_privacy_notice)
+                            )
+                        },
                         confirmButton = {
                             TextButton(onClick = {
                                 prefs.setHasAskedNetworkConsent()
