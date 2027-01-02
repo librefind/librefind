@@ -29,7 +29,9 @@ class PreferencesManager(private val context: Context) {
         if (existing != null) return existing
 
         val newId = UUID.randomUUID().toString()
-        prefs.edit { putString(KEY_DEVICE_ID, newId) }
+        // Commit synchronously so the same device keeps its ID even if the
+        // process stops right after the first scan.
+        prefs.edit(commit = true) { putString(KEY_DEVICE_ID, newId) }
         return newId
     }
 

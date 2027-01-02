@@ -1525,7 +1525,8 @@ class SupabaseAppRepository(
             fossCount = fossCount,
             proprietaryCount = proprietaryCount,
             unknownCount = unknownCount,
-            totalApps = fossCount + proprietaryCount + unknownCount,
+            pwaCount = pwaCount,
+            totalApps = fossCount + proprietaryCount + unknownCount + pwaCount,
             appVersion = appVersion
         )
 
