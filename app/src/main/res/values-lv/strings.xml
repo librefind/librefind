@@ -375,5 +375,4 @@
     <string name="submission_detail_app_details">Lietotnes dati</string>
     <string name="package_label">Lietotnes unikālais tehniskais identifikators</string>
     <string name="submission_detail_package_name">Lietotnes unikālais nosaukums</string>
-    <string name="app_name" translatable="false"></string>
 </resources>

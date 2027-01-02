@@ -6,6 +6,7 @@ import android.os.Build
 import android.util.Log
 import com.jksalcedo.librefind.data.local.InventorySource
 import com.jksalcedo.librefind.data.local.PackageNameHeuristicsDb
+import com.jksalcedo.librefind.data.local.PreferencesManager
 import com.jksalcedo.librefind.data.local.TrustedRomSignerDb
 import com.jksalcedo.librefind.domain.model.AppItem
 import com.jksalcedo.librefind.domain.model.AppStatus
@@ -35,7 +36,8 @@ class DeviceInventoryRepoImpl(
     private val cacheRepository: CacheRepository,
     private val reclassifiedAppsRepository: ReclassifiedAppsRepository,
     private val trustedRomSignerDb: TrustedRomSignerDb,
-    private val catalogRepository: CatalogRepository
+    private val catalogRepository: CatalogRepository,
+    private val preferencesManager: PreferencesManager
 ) : DeviceInventoryRepo {
 
     companion object {
@@ -91,6 +93,7 @@ class DeviceInventoryRepoImpl(
 
         val cacheFresh = cacheRepository.isCacheValid()
         val hasCache = cacheRepository.hasAnyCache()
+        val networkConsentGranted = preferencesManager.getNetworkConsentGranted()
 
         // Bulk-load labels from already-fetched ApplicationInfo and installers in parallel.
         // Labels use PackageManager.getApplicationLabel() which is fast (in-memory),
@@ -150,7 +153,7 @@ class DeviceInventoryRepoImpl(
                         platformSigners = platformSigners,
                         romAppSigners = romAppSigners,
                         romPrefixes = romPrefixes,
-                        isOfflineOrStaleMode = !cacheFresh && !hasCache,
+                        isOfflineOrStaleMode = !networkConsentGranted || (!cacheFresh && !hasCache),
                         cachedTargetsMap = cachedTargetsMap,
                         cachedSolutionsSet = cachedSolutionsSet,
                         catalogTargets = catalogTargets,
@@ -160,6 +163,12 @@ class DeviceInventoryRepoImpl(
             }.awaitAll()
         }
         emit(initialResult.sortedBy { it.status.sortWeight })
+
+        // Network lookups, cache refreshes, and pending-submission checks are
+        // only performed when the user has granted network consent. Without
+        // consent, scans stay entirely offline using the bundled catalog and
+        // local cache.
+        if (!networkConsentGranted) return@flow
 
         // Refresh cache in background, then re-emit with updated data
         if (!cacheFresh) {

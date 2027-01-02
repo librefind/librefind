@@ -364,5 +364,4 @@
     <string name="submit_category">类别</string>
     <string name="settings_interval_24hours">每24小时</string>
     <string name="gauge_dialog_ignored_apps">忽略的应用</string>
-    <string name="app_name" translatable="false"></string>
 </resources>

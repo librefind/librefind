@@ -58,8 +58,9 @@ class DashboardViewModel(
                     refreshTrigger.onStart { emit(Unit) },
                     ignoredAppsRepository.getIgnoredPackageNames(),
                     reclassifiedAppsRepository.getReclassifiedApps(),
-                    preferencesManager.observeHideSystemPackages()
-                ) { _, _, _, _ -> }.flatMapLatest {
+                    preferencesManager.observeHideSystemPackages(),
+                    preferencesManager.observeNetworkConsentGranted()
+                ) { _, _, _, _, _ -> }.flatMapLatest {
                     _state.update { it.copy(isLoading = true, error = null) }
                     scanInventoryUseCase()
                 },
@@ -109,10 +110,7 @@ class DashboardViewModel(
                     )
                 }
 
-                if (score != lastSubmittedScore) {
-                    lastSubmittedScore = score
-                    submitStats(score)
-                }
+                submitStats(score)
             }
         }
     }
@@ -260,7 +258,19 @@ class DashboardViewModel(
     }
 
     private fun submitStats(score: SovereigntyScore) {
+        if (!preferencesManager.getNetworkConsentGranted()) {
+            // Do not generate a device ID or report statistics without consent.
+            // Reset so granting consent later can submit the current score.
+            lastSubmittedScore = null
+            return
+        }
+        if (score == lastSubmittedScore) return
+        lastSubmittedScore = score
         viewModelScope.launch {
+            if (!preferencesManager.getNetworkConsentGranted()) {
+                lastSubmittedScore = null
+                return@launch
+            }
             val deviceId = preferencesManager.getOrCreateDeviceId()
             appRepository.submitScanStats(
                 deviceId = deviceId,

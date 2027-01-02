@@ -17,17 +17,19 @@ We collect the minimum amount of data necessary to provide our services.
 
 ### A. Device & Usage Data (Anonymous)
 
-When you scan your device, we collect the following **anonymized** data to generate your sovereignty
-score:
+When network access is enabled and you scan your device, we collect the following **anonymized**
+data:
 
 * **Device ID:** A randomly generated unique identifier (UUID) stored locally on your device. This
   allows us to sync your preferences without tracking your real identity.
 * **App Statistics:** The total count of installed apps, count of FOSS (Free and Open Source
   Software) apps, count of proprietary apps, count of unknown/unclassified apps, and count of PWAs.
   These statistics contain only numbers — no app names or package names are included.
-  * *Note: To classify apps, we query our servers with your installed app package names (determining
-    FOSS vs. proprietary status). Those package names are not stored in or linked to
-    your scan statistics, and we do not log them beyond what is necessary for the query.*
+  * *Note: When network access is enabled, to classify apps we query our servers with your installed
+    app package names (determining FOSS vs. proprietary status). Those package names are not stored
+    in or linked to your scan statistics, and we do not log them beyond what is necessary for the
+    query. You can disable network access in Settings at any time; scans will then stay on-device
+    using the bundled catalog and cached data, and no scan statistics will be uploaded.*
 * **App Version:** The version of LibreFind you are using.
 
 ### B. Account Data (Optional)

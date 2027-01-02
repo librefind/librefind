@@ -4,6 +4,7 @@ import android.content.pm.PackageInfo
 import android.util.Log
 import com.jksalcedo.librefind.data.local.InventorySource
 import com.jksalcedo.librefind.data.local.PackageNameHeuristicsDb
+import com.jksalcedo.librefind.data.local.PreferencesManager
 import com.jksalcedo.librefind.data.local.TrustedRomSignerDb
 import com.jksalcedo.librefind.domain.model.AppStatus
 import com.jksalcedo.librefind.domain.repository.AppRepository
@@ -12,6 +13,7 @@ import com.jksalcedo.librefind.domain.repository.CatalogRepository
 import com.jksalcedo.librefind.domain.repository.IgnoredAppsRepository
 import com.jksalcedo.librefind.domain.repository.ReclassifiedAppsRepository
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
@@ -19,6 +21,7 @@ import io.mockk.unmockkStatic
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.last
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -35,6 +38,7 @@ class DeviceInventoryRepoImplTest {
     private val reclassifiedAppsRepository: ReclassifiedAppsRepository = mockk()
     private val trustedRomSignerDb: TrustedRomSignerDb = mockk()
     private val catalogRepository: CatalogRepository = mockk(relaxed = true)
+    private val preferencesManager: PreferencesManager = mockk()
 
     private lateinit var repo: DeviceInventoryRepoImpl
 
@@ -46,10 +50,12 @@ class DeviceInventoryRepoImplTest {
 
         repo = DeviceInventoryRepoImpl(
             localSource, signatureDb, appRepository, ignoredAppsRepository,
-            cacheRepository, reclassifiedAppsRepository, trustedRomSignerDb, catalogRepository
+            cacheRepository, reclassifiedAppsRepository, trustedRomSignerDb, catalogRepository,
+            preferencesManager
         )
 
         // Default mocks
+        every { preferencesManager.getNetworkConsentGranted() } returns true
         coEvery { ignoredAppsRepository.getIgnoredPackageNames() } returns flowOf(emptyList())
         coEvery { reclassifiedAppsRepository.getReclassifiedApps() } returns flowOf(emptyMap())
         every { trustedRomSignerDb.platformSigners } returns flowOf(emptySet())
@@ -369,5 +375,32 @@ class DeviceInventoryRepoImplTest {
         // Assert
         assertEquals(1, result.size)
         assertEquals(AppStatus.FOSS, result[0].status)
+    }
+
+    @Test
+    fun `scanAndClassify stays offline when network consent is denied`() = runTest {
+        // Arrange
+        every { preferencesManager.getNetworkConsentGranted() } returns false
+        val pkg = mockk<PackageInfo> {
+            packageName = "com.test.consent"
+            applicationInfo = mockk { flags = 0; icon = 0 }
+        }
+        coEvery { localSource.getRawApps() } returns listOf(pkg)
+        every { localSource.getLabelFromInfo(any()) } returns "Consent Test"
+        every { localSource.getInstaller(any()) } returns "com.android.vending"
+        coEvery { cacheRepository.isCacheValid() } returns false
+        coEvery { cacheRepository.hasAnyCache() } returns false
+        coEvery { appRepository.areSolutions(any()) } returns setOf("com.test.consent")
+
+        // Act
+        val emissions = repo.scanAndClassify().toList()
+
+        // Assert: only the local result is emitted, and no remote calls are made.
+        assertEquals(1, emissions.size)
+        assertEquals(AppStatus.PROP, emissions.single().single().status)
+        coVerify(exactly = 0) { cacheRepository.refreshCache() }
+        coVerify(exactly = 0) { appRepository.areSolutions(any()) }
+        coVerify(exactly = 0) { appRepository.areProprietary(any()) }
+        coVerify(exactly = 0) { appRepository.getPendingSubmissionPackages() }
     }
 }

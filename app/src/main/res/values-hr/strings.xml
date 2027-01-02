@@ -339,5 +339,4 @@
     <string name="vote_downvote">Poor replacement (downvote)</string>
     <string name="vote_upvote">Good replacement (upvote)</string>
     <string name="web_submission">Web Submission</string>
-    <string name="app_name" translatable="false"></string>
 </resources>

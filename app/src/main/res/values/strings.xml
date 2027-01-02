@@ -235,10 +235,10 @@
     <string name="privacy_section_1">1. Information We Collect</string>
     <string name="privacy_section_1_desc">We collect the minimum amount of data necessary to provide our services.</string>
     <string name="privacy_subsection_1a">A. Device &amp; Usage Data (Anonymous)</string>
-    <string name="privacy_subsection_1a_desc">When you scan your device, we collect the following anonymized data to generate your sovereignty score:</string>
+    <string name="privacy_subsection_1a_desc">When network access is enabled and you scan your device, we collect the following anonymized data:</string>
     <string name="privacy_bullet_device_id">Device ID: A randomly generated unique identifier (UUID) stored locally on your device. This allows us to sync your preferences without tracking your real identity.</string>
     <string name="privacy_bullet_app_stats">App Statistics: The total count of installed apps, count of FOSS (Free and Open Source Software) apps, count of proprietary apps, count of unknown/unclassified apps, and count of PWAs. These statistics contain only numbers — no app names or package names are included.</string>
-    <string name="privacy_note_app_names">Note: To classify apps, we query our servers with your installed app package names (determining FOSS vs. proprietary status). Those package names are not stored in or linked to your scan statistics, and we do not log them beyond what is necessary for the query.</string>
+    <string name="privacy_note_app_names">Note: When network access is enabled, we query our servers with your installed app package names to determine FOSS vs. proprietary status. Those package names are not stored in or linked to your scan statistics, and we do not log them beyond what is necessary for the query. You can disable network access in Settings at any time; scans will then stay on-device using the bundled catalog and cached data, and no scan statistics will be uploaded.</string>
     <string name="privacy_bullet_app_version">App Version: The version of LibreFind you are using.</string>
     <string name="privacy_subsection_1b">B. Account Data (Optional)</string>
     <string name="privacy_subsection_1b_desc">If you choose to create an account to contribute alternatives or sync data, we collect:</string>
@@ -577,14 +577,14 @@
     <string name="package_label">Package</string>
 
     <!-- Network Consent -->
-    <string name="network_consent_title">Allow Background Checks</string>
-    <string name="network_consent_message">LibreFind can automatically check for community notifications and refresh trusted ROM signers in the background. This requires internet access.\n\nDo you wish to opt-in to automatic background network usage?\n\nYou can change this later in Settings.</string>
-    <string name="network_consent_privacy_notice">When you scan your device, LibreFind reports anonymous statistics: only the total number of apps and the counts for FOSS, proprietary, unknown, and PWA apps, linked to a random device ID and your LibreFind app version. No app names or package names are included in these statistics.</string>
+    <string name="network_consent_title">Allow Network Access</string>
+    <string name="network_consent_message">LibreFind uses internet access to look up app classifications when you scan, submit anonymous scan statistics, refresh the app catalog, and check for community notifications and trusted ROM signers in the background.\n\nWithout network access, LibreFind works offline using its bundled catalog and cached data.\n\nDo you wish to allow network access? You can change this later in Settings.</string>
+    <string name="network_consent_privacy_notice">When network access is enabled and you scan your device, LibreFind sends the package names of installed apps to our server to look up their FOSS or proprietary status. Those package names are not stored in or linked to your scan statistics. LibreFind also reports anonymous statistics: only the total number of apps and the counts for FOSS, proprietary, unknown, and PWA apps, linked to a random device ID and your LibreFind app version. No app names or package names are included in these stored statistics.</string>
     <string name="network_consent_opt_in">Opt-In</string>
     <string name="network_consent_disable">Disable</string>
 
-    <string name="settings_network_access_title">Background Network Access</string>
-    <string name="settings_network_access_subtitle">Allow LibreFind to check for community notifications and trusted ROM signers in the background</string>
+    <string name="settings_network_access_title">Network Access</string>
+    <string name="settings_network_access_subtitle">Allow LibreFind to look up app classifications and report anonymous statistics when scanning, and to refresh the catalog and background notifications</string>
 
     <string name="settings_auto_update_title">Automatic Updates</string>
     <string name="settings_auto_update_subtitle">Automatically check for LibreFind updates in the background</string>
