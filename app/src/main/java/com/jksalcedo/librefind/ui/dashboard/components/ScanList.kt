@@ -22,12 +22,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Undo
-import androidx.compose.material.icons.filled.Android
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -254,7 +248,7 @@ fun AppRow(
                         },
                         leadingIcon = {
                             Icon(
-                                painter = painterResource(R.drawable.ic_world),
+                                painter = painterResource(R.drawable.globe),
                                 contentDescription = null,
                                 modifier = Modifier.size(14.dp)
                             )
@@ -279,7 +273,10 @@ fun AppRow(
                             onIgnoreClick()
                         },
                         leadingIcon = {
-                            Icon(Icons.Default.VisibilityOff, contentDescription = null)
+                            Icon(
+                                painter = painterResource(R.drawable.eye_off),
+                                contentDescription = null
+                            )
                         }
                     )
                 } else {
@@ -290,7 +287,10 @@ fun AppRow(
                             onRestoreClick()
                         },
                         leadingIcon = {
-                            Icon(Icons.Default.Refresh, contentDescription = null)
+                            Icon(
+                                painter = painterResource(R.drawable.rotate_cw),
+                                contentDescription = null
+                            )
                         }
                     )
                 }
@@ -304,7 +304,7 @@ fun AppRow(
                         },
                         leadingIcon = {
                             Icon(
-                                painter = painterResource(R.drawable.ic_world),
+                                painter = painterResource(R.drawable.globe),
                                 contentDescription = null
                             )
                         }
@@ -319,7 +319,10 @@ fun AppRow(
                             onReclassifyClick(AppStatus.FOSS)
                         },
                         leadingIcon = {
-                            Icon(Icons.Default.CheckCircle, contentDescription = null)
+                            Icon(
+                                painter = painterResource(R.drawable.circle_check),
+                                contentDescription = null
+                            )
                         }
                     )
                     DropdownMenuItem(
@@ -329,7 +332,10 @@ fun AppRow(
                             onReclassifyClick(AppStatus.PWA)
                         },
                         leadingIcon = {
-                            Icon(Icons.Default.CheckCircle, contentDescription = null)
+                            Icon(
+                                painter = painterResource(R.drawable.circle_check),
+                                contentDescription = null
+                            )
                         }
                     )
                 } else if (app.isUserReclassified) {
@@ -340,7 +346,10 @@ fun AppRow(
                             onUndoReclassifyClick()
                         },
                         leadingIcon = {
-                            Icon(Icons.AutoMirrored.Filled.Undo, contentDescription = null)
+                            Icon(
+                                painter = painterResource(R.drawable.undo_2),
+                                contentDescription = null
+                            )
                         }
                     )
                 }
@@ -389,7 +398,7 @@ internal fun AppIconAsync(
         when {
             isLoading -> {
                 Icon(
-                    imageVector = Icons.Default.Android,
+                    painter = painterResource(R.drawable.smartphone),
                     contentDescription = stringResource(R.string.cd_loading),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                     modifier = Modifier.size(24.dp)
@@ -411,7 +420,7 @@ internal fun AppIconAsync(
 
             else -> {
                 Icon(
-                    imageVector = Icons.Default.Android,
+                    painter = painterResource(R.drawable.smartphone),
                     contentDescription = stringResource(R.string.cd_default_icon),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(24.dp)

@@ -17,19 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Category
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Gavel
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Shop
-import androidx.compose.material.icons.filled.ThumbDown
-import androidx.compose.material.icons.filled.ThumbUp
-import androidx.compose.material.icons.outlined.ThumbDown
-import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -51,8 +38,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -103,7 +90,7 @@ fun SubmissionDetailScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            painter = painterResource(R.drawable.arrow_left),
                             contentDescription = stringResource(R.string.back)
                         )
                     }
@@ -161,7 +148,7 @@ fun SubmissionDetailScreen(
                     // Submitter Info
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Default.Person,
+                            painter = painterResource(R.drawable.user),
                             contentDescription = null,
                             modifier = Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant
@@ -198,7 +185,7 @@ fun SubmissionDetailScreen(
                     ) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             VoteButton(
-                                icon = if (submission.userVote == 1) Icons.Filled.ThumbUp else Icons.Outlined.ThumbUp,
+                                iconRes = if (submission.userVote == 1) R.drawable.thumbs_up else R.drawable.thumbs_up,
                                 label = "${submission.upvotes}",
                                 active = submission.userVote == 1,
                                 activeColor = MaterialTheme.colorScheme.primary,
@@ -206,7 +193,7 @@ fun SubmissionDetailScreen(
                                 onClick = { viewModel.castVote(submission, 1) }
                             )
                             VoteButton(
-                                icon = if (submission.userVote == -1) Icons.Filled.ThumbDown else Icons.Outlined.ThumbDown,
+                                iconRes = if (submission.userVote == -1) R.drawable.thumbs_down else R.drawable.thumbs_down,
                                 label = "${submission.downvotes}",
                                 active = submission.userVote == -1,
                                 activeColor = MaterialTheme.colorScheme.error,
@@ -223,7 +210,7 @@ fun SubmissionDetailScreen(
 
                         Button(onClick = { onEditClick(submission.id) }) {
                             Icon(
-                                Icons.Default.Edit,
+                                painter = painterResource(R.drawable.edit),
                                 contentDescription = null,
                                 modifier = Modifier.size(16.dp)
                             )
@@ -304,30 +291,30 @@ fun SubmissionDetailScreen(
                     )
 
                     DetailItemWithIcon(
-                        icon = Icons.Default.Code,
+                        iconRes = R.drawable.code,
                         label = stringResource(R.string.submission_detail_package_name),
                         value = submission.submittedApp.packageName,
                         isMono = true
                     )
                     DetailItemWithIcon(
-                        icon = Icons.Default.Category,
+                        iconRes = R.drawable.layout_grid,
                         label = stringResource(R.string.submission_detail_category),
                         value = submission.category
                             ?: stringResource(R.string.submission_detail_unknown)
                     )
                     DetailItemWithIcon(
-                        icon = Icons.Default.Gavel,
+                        iconRes = R.drawable.gavel,
                         label = stringResource(R.string.submission_detail_license),
                         value = submission.submittedApp.license.ifBlank { stringResource(R.string.submission_detail_unknown) }
                     )
                     DetailItemWithIcon(
-                        icon = Icons.Default.Link,
+                        iconRes = R.drawable.link,
                         label = stringResource(R.string.submission_detail_repo_url),
                         value = submission.submittedApp.repoUrl.ifBlank { stringResource(R.string.submission_detail_na) },
                         isClickable = true
                     )
                     DetailItemWithIcon(
-                        icon = Icons.Default.Shop,
+                        iconRes = R.drawable.store,
                         label = stringResource(R.string.submission_detail_fdroid_id),
                         value = submission.submittedApp.fdroidId.ifBlank { stringResource(R.string.submission_detail_na) }
                     )
@@ -376,7 +363,7 @@ fun SubmissionDetailScreen(
 
 @Composable
 private fun DetailItemWithIcon(
-    icon: ImageVector,
+    iconRes: Int,
     label: String,
     value: String,
     isMono: Boolean = false,
@@ -385,7 +372,7 @@ private fun DetailItemWithIcon(
     Row(verticalAlignment = Alignment.CenterVertically) {
         val context = LocalContext.current
         Icon(
-            imageVector = icon,
+            painter = painterResource(iconRes),
             contentDescription = null,
             tint = MaterialTheme.colorScheme.outline,
             modifier = Modifier.size(24.dp)
@@ -448,7 +435,7 @@ private fun RelationshipBox(title: String, items: String, isProprietary: Boolean
 
 @Composable
 private fun VoteButton(
-    icon: ImageVector,
+    iconRes: Int,
     label: String,
     active: Boolean,
     activeColor: androidx.compose.ui.graphics.Color,
@@ -462,7 +449,7 @@ private fun VoteButton(
     ) {
         IconButton(onClick = onClick, modifier = Modifier.size(36.dp)) {
             Icon(
-                imageVector = icon,
+                painter = painterResource(iconRes),
                 contentDescription = contentDescription,
                 tint = tint,
                 modifier = Modifier.size(20.dp)

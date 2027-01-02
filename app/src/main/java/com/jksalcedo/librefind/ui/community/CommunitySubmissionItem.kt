@@ -9,11 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ThumbDown
-import androidx.compose.material.icons.filled.ThumbUp
-import androidx.compose.material.icons.outlined.ThumbDown
-import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -24,6 +19,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -170,8 +166,9 @@ fun CommunitySubmissionItem(
                 ) {
                     IconButton(onClick = onUpvote, modifier = Modifier.size(36.dp)) {
                         Icon(
-                            imageVector = if (submission.userVote == 1) Icons.Filled.ThumbUp
-                            else Icons.Outlined.ThumbUp,
+                            painter = if (submission.userVote == 1) painterResource(R.drawable.thumbs_up) else painterResource(
+                                R.drawable.thumbs_up
+                            ),
                             contentDescription = stringResource(R.string.submission_upvote),
                             tint = if (submission.userVote == 1) MaterialTheme.colorScheme.primary
                             else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -185,8 +182,9 @@ fun CommunitySubmissionItem(
                     )
                     IconButton(onClick = onDownvote, modifier = Modifier.size(36.dp)) {
                         Icon(
-                            imageVector = if (submission.userVote == -1) Icons.Filled.ThumbDown
-                            else Icons.Outlined.ThumbDown,
+                            painter = if (submission.userVote == -1) painterResource(R.drawable.thumbs_down) else painterResource(
+                                R.drawable.thumbs_down
+                            ),
                             contentDescription = stringResource(R.string.submission_downvote),
                             tint = if (submission.userVote == -1) MaterialTheme.colorScheme.error
                             else MaterialTheme.colorScheme.onSurfaceVariant,

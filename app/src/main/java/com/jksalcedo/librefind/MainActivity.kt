@@ -174,7 +174,7 @@ class MainActivity : AppCompatActivity() {
                                 NavigationBarItem(
                                     icon = {
                                         Icon(
-                                            painter = painterResource(R.drawable.ic_home),
+                                            painter = painterResource(R.drawable.house),
                                             contentDescription = stringResource(R.string.dashboard)
                                         )
                                     },
@@ -192,7 +192,7 @@ class MainActivity : AppCompatActivity() {
                                 NavigationBarItem(
                                     icon = {
                                         Icon(
-                                            painter = painterResource(R.drawable.ic_discover),
+                                            painter = painterResource(R.drawable.compass),
                                             contentDescription = stringResource(R.string.discover)
                                         )
                                     },
@@ -210,7 +210,7 @@ class MainActivity : AppCompatActivity() {
                                 NavigationBarItem(
                                     icon = {
                                         Icon(
-                                            painter = painterResource(R.drawable.ic_world),
+                                            painter = painterResource(R.drawable.globe),
                                             contentDescription = stringResource(R.string.community)
                                         )
                                     },

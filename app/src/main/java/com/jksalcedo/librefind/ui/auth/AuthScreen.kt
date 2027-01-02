@@ -11,11 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Email
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -104,7 +99,12 @@ fun AuthScreen(
                     value = username,
                     onValueChange = { username = it },
                     label = { Text(stringResource(R.string.auth_username)) },
-                    leadingIcon = { Icon(painter = painterResource(R.drawable.ic_profile), contentDescription = null) },
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(R.drawable.user),
+                            contentDescription = null
+                        )
+                    },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -116,7 +116,12 @@ fun AuthScreen(
                 value = email,
                 onValueChange = { email = it },
                 label = { Text(stringResource(R.string.auth_email)) },
-                leadingIcon = { Icon(Icons.Default.Email, contentDescription = null) },
+                leadingIcon = {
+                    Icon(
+                        painter = painterResource(R.drawable.mail),
+                        contentDescription = null
+                    )
+                },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth()
@@ -128,11 +133,18 @@ fun AuthScreen(
                 value = password,
                 onValueChange = { password = it },
                 label = { Text(stringResource(R.string.auth_password)) },
-                leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null) },
+                leadingIcon = {
+                    Icon(
+                        painter = painterResource(R.drawable.lock),
+                        contentDescription = null
+                    )
+                },
                 trailingIcon = {
                     IconButton(onClick = { showPassword = !showPassword }) {
                         Icon(
-                            if (showPassword) Icons.Default.VisibilityOff else Icons.Default.Visibility,
+                            painter = if (showPassword) painterResource(R.drawable.eye_off) else painterResource(
+                                R.drawable.eye
+                            ),
                             contentDescription = if (showPassword) stringResource(R.string.auth_hide_password) else stringResource(R.string.auth_show_password)
                         )
                     }
@@ -218,7 +230,7 @@ fun AuthScreen(
                 enabled = !uiState.isLoading
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.ic_profile),
+                    painter = painterResource(R.drawable.user),
                     contentDescription = null,
                     modifier = Modifier.size(18.dp)
                 )

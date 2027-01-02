@@ -12,9 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Category
-import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -24,7 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
@@ -79,13 +76,13 @@ fun AppInfoCard(
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 InfoBadge(
-                    icon = Icons.Rounded.Category,
+                    iconRes = R.drawable.layout_grid,
                     label = stringResource(R.string.app_info_label_category),
                     value = displayCategory,
                     modifier = Modifier.weight(1f)
                 )
                 InfoBadge(
-                    icon = Icons.Rounded.Gavel,
+                    iconRes = R.drawable.gavel,
                     label = stringResource(R.string.app_info_label_license),
                     value = displayLicense,
                     modifier = Modifier.weight(1f)
@@ -102,7 +99,7 @@ fun AppInfoCard(
 
 @Composable
 private fun InfoBadge(
-    icon: ImageVector,
+    iconRes: Int,
     label: String,
     value: String,
     modifier: Modifier = Modifier
@@ -119,7 +116,7 @@ private fun InfoBadge(
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                imageVector = icon,
+                painter = painterResource(iconRes),
                 contentDescription = label,
                 tint = MaterialTheme.colorScheme.onSecondaryContainer,
                 modifier = Modifier.size(20.dp)

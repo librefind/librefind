@@ -19,12 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Link
-import androidx.compose.material.icons.filled.LinkOff
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
@@ -239,7 +233,7 @@ fun SubmitContent(
             onDismissRequest = { },
             icon = {
                 Icon(
-                    imageVector = Icons.Default.CheckCircle,
+                    painter = painterResource(R.drawable.circle_check),
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(48.dp)
@@ -289,7 +283,7 @@ fun SubmitContent(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            painter = painterResource(R.drawable.arrow_left),
                             contentDescription = stringResource(R.string.back)
                         )
                     }
@@ -505,7 +499,7 @@ fun SubmitContent(
                         placeholder = { Text(stringResource(R.string.submit_search_placeholder)) },
                         leadingIcon = {
                             Icon(
-                                painter = painterResource(R.drawable.ic_search),
+                                painter = painterResource(R.drawable.search),
                                 contentDescription = null
                             )
                         },
@@ -516,7 +510,7 @@ fun SubmitContent(
                                     onClearSolutionSearchResults()
                                 }) {
                                     Icon(
-                                        Icons.Default.Close,
+                                        painter = painterResource(R.drawable.x),
                                         contentDescription = stringResource(R.string.clear)
                                     )
                                 }
@@ -595,7 +589,7 @@ fun SubmitContent(
                                     label = { Text(solution?.name ?: packageName) },
                                     trailingIcon = {
                                         Icon(
-                                            Icons.Default.Close,
+                                            painter = painterResource(R.drawable.x),
                                             contentDescription = stringResource(R.string.remove),
                                             modifier = Modifier.size(InputChipDefaults.AvatarSize)
                                         )
@@ -628,7 +622,7 @@ fun SubmitContent(
                             placeholder = { Text(stringResource(R.string.submit_search_foss_placeholder)) },
                             leadingIcon = {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_search),
+                                    painter = painterResource(R.drawable.search),
                                     contentDescription = null
                                 )
                             },
@@ -639,7 +633,7 @@ fun SubmitContent(
                                         onSearchFossApps("")
                                     }) {
                                         Icon(
-                                            Icons.Default.Close,
+                                            painter = painterResource(R.drawable.x),
                                             contentDescription = stringResource(R.string.clear)
                                         )
                                     }
@@ -685,7 +679,7 @@ fun SubmitContent(
                                                 )
                                             }
                                             Icon(
-                                                Icons.Default.Link,
+                                                painter = painterResource(R.drawable.link),
                                                 contentDescription = stringResource(R.string.cd_link),
                                                 tint = MaterialTheme.colorScheme.primary
                                             )
@@ -735,7 +729,7 @@ fun SubmitContent(
                                     onClearLinkedApp()
                                 }) {
                                     Icon(
-                                        Icons.Default.LinkOff,
+                                        painter = painterResource(R.drawable.link_off),
                                         contentDescription = stringResource(R.string.cd_unlink),
                                         tint = MaterialTheme.colorScheme.onPrimaryContainer
                                     )
@@ -794,7 +788,7 @@ fun SubmitContent(
                                     label = { Text(selectedPkg) },
                                     trailingIcon = {
                                         Icon(
-                                            Icons.Default.Close,
+                                            painter = painterResource(R.drawable.x),
                                             contentDescription = stringResource(R.string.remove),
                                             modifier = Modifier.size(InputChipDefaults.AvatarSize)
                                         )
@@ -1040,7 +1034,7 @@ fun SubmitContent(
                                 label = { Text(selectedPkg) },
                                 trailingIcon = {
                                     Icon(
-                                        Icons.Default.Close,
+                                        painter = painterResource(R.drawable.x),
                                         contentDescription = "Remove",
                                         modifier = Modifier.size(InputChipDefaults.AvatarSize)
                                     )
@@ -1088,7 +1082,7 @@ fun SubmitContent(
                     placeholder = { Text(stringResource(R.string.submit_search_placeholder)) },
                     leadingIcon = {
                         Icon(
-                            painter = painterResource(R.drawable.ic_search),
+                            painter = painterResource(R.drawable.search),
                             contentDescription = null
                         )
                     },
@@ -1098,7 +1092,10 @@ fun SubmitContent(
                                 alternativeSearchQuery = ""
                                 onClearSolutionSearchResults()
                             }) {
-                                Icon(Icons.Default.Close, contentDescription = "Clear")
+                                Icon(
+                                    painter = painterResource(R.drawable.x),
+                                    contentDescription = "Clear"
+                                )
                             }
                         }
                     },
@@ -1176,7 +1173,7 @@ fun SubmitContent(
                                 label = { Text(solution?.name ?: packageName) },
                                 trailingIcon = {
                                     Icon(
-                                        Icons.Default.Close,
+                                        painter = painterResource(R.drawable.x),
                                         contentDescription = "Remove",
                                         modifier = Modifier.size(InputChipDefaults.AvatarSize)
                                     )
@@ -1294,7 +1291,7 @@ fun MultiSelectDialog(
                     singleLine = true,
                     leadingIcon = {
                         Icon(
-                            painter = painterResource(R.drawable.ic_search),
+                            painter = painterResource(R.drawable.search),
                             contentDescription = null
                         )
                     }

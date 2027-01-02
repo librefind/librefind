@@ -9,9 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -71,7 +68,7 @@ fun DiscoverScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            painter = painterResource(R.drawable.arrow_left),
                             contentDescription = stringResource(R.string.dashboard_close_search)
                         )
                     }
@@ -80,14 +77,14 @@ fun DiscoverScreen(
                     if (state.query.isNotEmpty()) {
                         IconButton(onClick = { viewModel.updateQuery("") }) {
                             Icon(
-                                Icons.Default.Close,
+                                painter = painterResource(R.drawable.x),
                                 contentDescription = stringResource(R.string.clear)
                             )
                         }
                     } else {
                         IconButton(onClick = { /* No-op, visual cue only */ }) {
                             Icon(
-                                painter = painterResource(R.drawable.ic_search),
+                                painter = painterResource(R.drawable.search),
                                 contentDescription = stringResource(R.string.dashboard_search)
                             )
                         }

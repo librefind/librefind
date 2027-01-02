@@ -14,18 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.CloudUpload
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
@@ -36,22 +25,19 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
@@ -65,7 +51,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.jksalcedo.librefind.R
 import com.jksalcedo.librefind.data.local.PreferencesManager
 import com.jksalcedo.librefind.domain.model.AppStatus
@@ -158,7 +144,10 @@ fun DashboardScreen(
                     navigationIcon = {
                         if (state.isSelectionMode) {
                             IconButton(onClick = { viewModel.clearSelection() }) {
-                                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.dashboard_clear_selection))
+                                Icon(
+                                    painter = painterResource(R.drawable.x),
+                                    contentDescription = stringResource(R.string.dashboard_clear_selection)
+                                )
                             }
                         }
                     },
@@ -167,7 +156,10 @@ fun DashboardScreen(
                             var showSelectionMenu by remember { mutableStateOf(false) }
                             Box {
                                 IconButton(onClick = { showSelectionMenu = true }) {
-                                    Icon(painter = painterResource(R.drawable.ic_filter), contentDescription = stringResource(R.string.dashboard_selection_actions))
+                                    Icon(
+                                        painter = painterResource(R.drawable.filter),
+                                        contentDescription = stringResource(R.string.dashboard_selection_actions)
+                                    )
                                 }
                                 DropdownMenu(
                                     expanded = showSelectionMenu,
@@ -179,7 +171,12 @@ fun DashboardScreen(
                                             viewModel.ignoreSelected()
                                             showSelectionMenu = false
                                         },
-                                        leadingIcon = { Icon(Icons.Default.VisibilityOff, contentDescription = null) }
+                                        leadingIcon = {
+                                            Icon(
+                                                painter = painterResource(R.drawable.eye_off),
+                                                contentDescription = null
+                                            )
+                                        }
                                     )
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.dashboard_restore_selected)) },
@@ -187,7 +184,12 @@ fun DashboardScreen(
                                             viewModel.restoreSelected()
                                             showSelectionMenu = false
                                         },
-                                        leadingIcon = { Icon(painter = painterResource(R.drawable.ic_home), contentDescription = null) }
+                                        leadingIcon = {
+                                            Icon(
+                                                painter = painterResource(R.drawable.house),
+                                                contentDescription = null
+                                            )
+                                        }
                                     )
                                     HorizontalDivider()
                                     DropdownMenuItem(
@@ -196,7 +198,12 @@ fun DashboardScreen(
                                             viewModel.reclassifySelected(AppStatus.FOSS)
                                             showSelectionMenu = false
                                         },
-                                        leadingIcon = { Icon(Icons.Default.Check, contentDescription = null) }
+                                        leadingIcon = {
+                                            Icon(
+                                                painter = painterResource(R.drawable.check),
+                                                contentDescription = null
+                                            )
+                                        }
                                     )
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.dashboard_mark_pwa)) },
@@ -204,7 +211,12 @@ fun DashboardScreen(
                                             viewModel.reclassifySelected(AppStatus.PWA)
                                             showSelectionMenu = false
                                         },
-                                        leadingIcon = { Icon(Icons.Default.Check, contentDescription = null) }
+                                        leadingIcon = {
+                                            Icon(
+                                                painter = painterResource(R.drawable.check),
+                                                contentDescription = null
+                                            )
+                                        }
                                     )
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.dashboard_undo_reclassify)) },
@@ -212,7 +224,12 @@ fun DashboardScreen(
                                             viewModel.undoReclassifySelected()
                                             showSelectionMenu = false
                                         },
-                                        leadingIcon = { Icon(Icons.AutoMirrored.Filled.ExitToApp, contentDescription = null) }
+                                        leadingIcon = {
+                                            Icon(
+                                                painter = painterResource(R.drawable.log_out),
+                                                contentDescription = null
+                                            )
+                                        }
                                     )
                                 }
                             }
@@ -222,7 +239,7 @@ fun DashboardScreen(
                                 viewModel.updateSearchQuery("")
                             }) {
                                 Icon(
-                                    Icons.Default.Close,
+                                    painter = painterResource(R.drawable.x),
                                     contentDescription = stringResource(R.string.dashboard_close_search)
                                 )
                             }
@@ -234,7 +251,7 @@ fun DashboardScreen(
                                 }
                             ) {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_search),
+                                    painter = painterResource(R.drawable.search),
                                     contentDescription = stringResource(R.string.dashboard_search)
                                 )
                             }
@@ -246,7 +263,7 @@ fun DashboardScreen(
                                     }
                                 ) {
                                     Icon(
-                                        painter = painterResource(R.drawable.ic_filter),
+                                        painter = painterResource(R.drawable.filter),
                                         contentDescription = stringResource(R.string.dashboard_filter)
                                     )
                                 }
@@ -262,7 +279,10 @@ fun DashboardScreen(
                                         },
                                         leadingIcon = {
                                             if (state.appFilter == AppFilter.ALL) {
-                                                Icon(Icons.Default.Check, contentDescription = null)
+                                                Icon(
+                                                    painter = painterResource(R.drawable.check),
+                                                    contentDescription = null
+                                                )
                                             }
                                         }
                                     )
@@ -275,7 +295,10 @@ fun DashboardScreen(
                                         },
                                         leadingIcon = {
                                             if (state.appFilter == AppFilter.PROP_ONLY) {
-                                                Icon(Icons.Default.Check, contentDescription = null)
+                                                Icon(
+                                                    painter = painterResource(R.drawable.check),
+                                                    contentDescription = null
+                                                )
                                             }
                                         }
                                     )
@@ -287,7 +310,10 @@ fun DashboardScreen(
                                         },
                                         leadingIcon = {
                                             if (state.appFilter == AppFilter.PROP_WITH_ALTERNATIVES) {
-                                                Icon(Icons.Default.Check, contentDescription = null)
+                                                Icon(
+                                                    painter = painterResource(R.drawable.check),
+                                                    contentDescription = null
+                                                )
                                             }
                                         }
                                     )
@@ -299,7 +325,10 @@ fun DashboardScreen(
                                         },
                                         leadingIcon = {
                                             if (state.appFilter == AppFilter.PROP_NO_ALTERNATIVES) {
-                                                Icon(Icons.Default.Check, contentDescription = null)
+                                                Icon(
+                                                    painter = painterResource(R.drawable.check),
+                                                    contentDescription = null
+                                                )
                                             }
                                         }
                                     )
@@ -312,7 +341,10 @@ fun DashboardScreen(
                                         },
                                         leadingIcon = {
                                             if (state.appFilter == AppFilter.FOSS_ONLY) {
-                                                Icon(Icons.Default.Check, contentDescription = null)
+                                                Icon(
+                                                    painter = painterResource(R.drawable.check),
+                                                    contentDescription = null
+                                                )
                                             }
                                         }
                                     )
@@ -324,7 +356,10 @@ fun DashboardScreen(
                                         },
                                         leadingIcon = {
                                             if (state.appFilter == AppFilter.UNKNOWN_ONLY) {
-                                                Icon(Icons.Default.Check, contentDescription = null)
+                                                Icon(
+                                                    painter = painterResource(R.drawable.check),
+                                                    contentDescription = null
+                                                )
                                             }
                                         }
                                     )
@@ -336,7 +371,10 @@ fun DashboardScreen(
                                         },
                                         leadingIcon = {
                                             if (state.appFilter == AppFilter.PENDING_ONLY) {
-                                                Icon(Icons.Default.Check, contentDescription = null)
+                                                Icon(
+                                                    painter = painterResource(R.drawable.check),
+                                                    contentDescription = null
+                                                )
                                             }
                                         }
                                     )
@@ -348,7 +386,10 @@ fun DashboardScreen(
                                         },
                                         leadingIcon = {
                                             if (state.appFilter == AppFilter.IGNORED_ONLY) {
-                                                Icon(Icons.Default.Check, contentDescription = null)
+                                                Icon(
+                                                    painter = painterResource(R.drawable.check),
+                                                    contentDescription = null
+                                                )
                                             }
                                         }
                                     )
@@ -361,7 +402,7 @@ fun DashboardScreen(
                                 }
                             ) {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_profile),
+                                    painter = painterResource(R.drawable.user),
                                     contentDescription = stringResource(R.string.dashboard_profile)
                                 )
                             }
@@ -369,7 +410,7 @@ fun DashboardScreen(
                                 onClick = onSettingsClick
                             ) {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_settings),
+                                    painter = painterResource(R.drawable.settings),
                                     contentDescription = stringResource(R.string.dashboard_settings)
                                 )
                             }
@@ -386,7 +427,7 @@ fun DashboardScreen(
                     }
                 ) {
                     Icon(
-                        Icons.Default.Add,
+                        painter = painterResource(R.drawable.plus),
                         contentDescription = stringResource(R.string.dashboard_submit_app)
                     )
                 }
@@ -453,7 +494,9 @@ fun DashboardScreen(
                                             modifier = Modifier.height(32.dp)
                                         ) {
                                             Icon(
-                                                imageVector = if (isSovereigntyExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                                painter = if (isSovereigntyExpanded) painterResource(
+                                                    R.drawable.chevron_up
+                                                ) else painterResource(R.drawable.chevron_down),
                                                 contentDescription = if (isSovereigntyExpanded) stringResource(R.string.dashboard_collapse) else stringResource(R.string.dashboard_expand)
                                             )
                                         }
@@ -478,7 +521,7 @@ fun DashboardScreen(
                                             Spacer(modifier = Modifier.height(12.dp))
                                             Button(onClick = { onCommunityClick(null) }) {
                                                 Icon(
-                                                    painter = painterResource(R.drawable.ic_world),
+                                                    painter = painterResource(R.drawable.globe),
                                                     contentDescription = null,
                                                     modifier = Modifier.size(16.dp)
                                                 )
@@ -537,7 +580,9 @@ fun DashboardScreen(
                                                 modifier = Modifier.height(32.dp)
                                             ) {
                                                 Icon(
-                                                    imageVector = if (isSovereigntyExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                                    painter = if (isSovereigntyExpanded) painterResource(
+                                                        R.drawable.chevron_up
+                                                    ) else painterResource(R.drawable.chevron_down),
                                                     contentDescription = if (isSovereigntyExpanded) stringResource(R.string.dashboard_collapse) else stringResource(R.string.dashboard_expand)
                                                 )
                                             }
@@ -571,7 +616,7 @@ fun DashboardScreen(
                                                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp)
                                                 ) {
                                                     Icon(
-                                                        painter = painterResource(R.drawable.ic_world),
+                                                        painter = painterResource(R.drawable.globe),
                                                         contentDescription = null,
                                                         modifier = Modifier.size(16.dp)
                                                     )

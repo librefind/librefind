@@ -18,19 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.ContentCopy
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material.icons.filled.Flag
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Shop
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -65,6 +52,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
@@ -124,7 +112,7 @@ fun AlternativeDetailScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            painter = painterResource(R.drawable.arrow_left),
                             contentDescription = stringResource(R.string.back)
                         )
                     }
@@ -133,7 +121,7 @@ fun AlternativeDetailScreen(
                     Box {
                         IconButton(onClick = { menuExpanded = true }) {
                             Icon(
-                                Icons.Default.MoreVert,
+                                painter = painterResource(R.drawable.more_horizontal),
                                 contentDescription = stringResource(R.string.alt_detail_more_options)
                             )
                         }
@@ -164,7 +152,12 @@ fun AlternativeDetailScreen(
                                                 )
                                             }
                                         },
-                                        leadingIcon = { Icon(Icons.Default.Shop, null) }
+                                        leadingIcon = {
+                                            Icon(
+                                                painter = painterResource(R.drawable.store),
+                                                null
+                                            )
+                                        }
                                     )
                                 }
 
@@ -191,7 +184,12 @@ fun AlternativeDetailScreen(
                                                 )
                                             }
                                         },
-                                        leadingIcon = { Icon(Icons.Default.Download, null) }
+                                        leadingIcon = {
+                                            Icon(
+                                                painter = painterResource(R.drawable.download),
+                                                null
+                                            )
+                                        }
                                     )
                                 }
 
@@ -207,7 +205,12 @@ fun AlternativeDetailScreen(
                                                 )
                                             )
                                         },
-                                        leadingIcon = { Icon(Icons.Default.Language, null) }
+                                        leadingIcon = {
+                                            Icon(
+                                                painter = painterResource(R.drawable.languages),
+                                                null
+                                            )
+                                        }
                                     )
                                 }
                                 DropdownMenuItem(
@@ -221,7 +224,12 @@ fun AlternativeDetailScreen(
                                             )
                                         )
                                     },
-                                    leadingIcon = { Icon(Icons.Default.Code, null) }
+                                    leadingIcon = {
+                                        Icon(
+                                            painter = painterResource(R.drawable.code),
+                                            null
+                                        )
+                                    }
                                 )
                                 HorizontalDivider()
                                 val packageLabel = stringResource(R.string.package_label)
@@ -238,7 +246,12 @@ fun AlternativeDetailScreen(
                                             )
                                         )
                                     },
-                                    leadingIcon = { Icon(Icons.Default.ContentCopy, null) }
+                                    leadingIcon = {
+                                        Icon(
+                                            painter = painterResource(R.drawable.copy),
+                                            null
+                                        )
+                                    }
                                 )
                                 HorizontalDivider()
                                 DropdownMenuItem(
@@ -247,7 +260,12 @@ fun AlternativeDetailScreen(
                                         menuExpanded = false
                                         showReportDialog = true
                                     },
-                                    leadingIcon = { Icon(Icons.Default.Flag, null) }
+                                    leadingIcon = {
+                                        Icon(
+                                            painter = painterResource(R.drawable.flag),
+                                            null
+                                        )
+                                    }
                                 )
                             }
                         }
@@ -314,7 +332,9 @@ fun AlternativeDetailScreen(
                                         fontWeight = FontWeight.Bold
                                     )
                                     Icon(
-                                        imageVector = if (isScorecardExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+                                        painter = if (isScorecardExpanded) painterResource(R.drawable.chevron_up) else painterResource(
+                                            R.drawable.chevron_down
+                                        ),
                                         contentDescription = if (isScorecardExpanded) stringResource(
                                             R.string.alt_detail_collapse
                                         ) else stringResource(R.string.alt_detail_expand)
@@ -365,7 +385,10 @@ fun AlternativeDetailScreen(
                                     onClick = { showVotingSection = true },
                                     modifier = Modifier.fillMaxWidth()
                                 ) {
-                                    Icon(Icons.Default.Star, contentDescription = null)
+                                    Icon(
+                                        painter = painterResource(R.drawable.star),
+                                        contentDescription = null
+                                    )
                                     Spacer(modifier = Modifier.width(8.dp))
                                     Text(stringResource(R.string.alt_detail_rate_app))
                                 }
@@ -387,7 +410,7 @@ fun AlternativeDetailScreen(
                                             )
                                             IconButton(onClick = { showVotingSection = false }) {
                                                 Icon(
-                                                    Icons.Default.Add,
+                                                    painter = painterResource(R.drawable.plus),
                                                     contentDescription = stringResource(R.string.alt_detail_close),
                                                     modifier = Modifier
                                                         .size(20.dp)
@@ -491,7 +514,7 @@ fun AlternativeDetailScreen(
                                 feedbackType = 0; showFeedbackDialog = true
                             }) {
                                 Icon(
-                                    Icons.Default.Add,
+                                    painter = painterResource(R.drawable.plus),
                                     stringResource(R.string.alt_detail_add_pro_desc)
                                 )
                             }
@@ -529,7 +552,7 @@ fun AlternativeDetailScreen(
                                 feedbackType = 1; showFeedbackDialog = true
                             }) {
                                 Icon(
-                                    Icons.Default.Add,
+                                    painter = painterResource(R.drawable.plus),
                                     stringResource(R.string.alt_detail_add_con_desc)
                                 )
                             }
@@ -667,7 +690,7 @@ private fun DimensionalRatingRow(
         Row(verticalAlignment = Alignment.CenterVertically) {
             repeat(5) { index ->
                 Icon(
-                    Icons.Default.Star,
+                    painter = painterResource(R.drawable.star),
                     null,
                     modifier = Modifier.size(16.dp),
                     tint = if (index < rating.toInt()) MaterialTheme.colorScheme.primary
@@ -707,7 +730,7 @@ private fun UserRatingRow(
                     modifier = Modifier.size(36.dp)
                 ) {
                     Icon(
-                        Icons.Default.Star,
+                        painter = painterResource(R.drawable.star),
                         stringResource(R.string.alt_detail_rate_star, star),
                         tint = if (userRating != null && star <= userRating) MaterialTheme.colorScheme.primary
                         else MaterialTheme.colorScheme.onSurfaceVariant,

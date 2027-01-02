@@ -139,7 +139,7 @@ fun GaugeDetailsDialog(
                                 modifier = Modifier.size(24.dp)
                             ) {
                                 Icon(
-                                    painter = painterResource(R.drawable.ic_world),
+                                    painter = painterResource(R.drawable.globe),
                                     contentDescription = stringResource(R.string.dashboard_view_in_community),
                                     tint = PendingOrange,
                                     modifier = Modifier.size(16.dp)

@@ -18,16 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.HourglassTop
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Key
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.ThumbDown
-import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
@@ -48,6 +38,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -91,7 +82,7 @@ fun DetailsScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            painter = painterResource(R.drawable.arrow_left),
                             contentDescription = stringResource(R.string.back)
                         )
                     }
@@ -100,14 +91,14 @@ fun DetailsScreen(
                     if (state.isUnknown && state.isSignedIn) {
                         IconButton(onClick = { onSubmitSigningKey(appName, packageName) }) {
                             Icon(
-                                imageVector = Icons.Default.Key,
+                                painter = painterResource(R.drawable.key),
                                 contentDescription = stringResource(R.string.signing_key_title)
                             )
                         }
                     }
                     IconButton(onClick = { onSuggestCorrection(packageName) }) {
                         Icon(
-                            imageVector = Icons.Default.Edit,
+                            painter = painterResource(R.drawable.edit),
                             contentDescription = stringResource(R.string.correction_title)
                         )
                     }
@@ -120,7 +111,7 @@ fun DetailsScreen(
                     onClick = { onAddAlternativeClick(appName, packageName) }
                 ) {
                     Icon(
-                        imageVector = Icons.Default.Add,
+                        painter = painterResource(R.drawable.plus),
                         contentDescription = stringResource(R.string.details_suggest_alternative)
                     )
                 }
@@ -146,7 +137,7 @@ fun DetailsScreen(
                         verticalArrangement = Arrangement.Center
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Info,
+                            painter = painterResource(R.drawable.info),
                             contentDescription = null,
                             modifier = Modifier.size(64.dp),
                             tint = MaterialTheme.colorScheme.error
@@ -183,7 +174,7 @@ fun DetailsScreen(
                             verticalArrangement = Arrangement.Center
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Info,
+                                painter = painterResource(R.drawable.info),
                                 contentDescription = null,
                                 modifier = Modifier.size(64.dp),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant
@@ -398,7 +389,7 @@ fun AlternativeListItem(
                             )
                         ) {
                             Icon(
-                                imageVector = Icons.Default.ThumbUp,
+                                painter = painterResource(R.drawable.thumbs_up),
                                 contentDescription = stringResource(R.string.vote_upvote),
                                 modifier = Modifier.size(18.dp)
                             )
@@ -418,7 +409,7 @@ fun AlternativeListItem(
                             )
                         ) {
                             Icon(
-                                imageVector = Icons.Default.ThumbDown,
+                                painter = painterResource(R.drawable.thumbs_down),
                                 contentDescription = stringResource(R.string.vote_downvote),
                                 modifier = Modifier.size(18.dp)
                             )
@@ -428,7 +419,7 @@ fun AlternativeListItem(
                     // FOSS sibling context: show star rating (read-only)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(
-                            imageVector = Icons.Default.Star,
+                            painter = painterResource(R.drawable.star),
                             contentDescription = null,
                             modifier = Modifier.size(16.dp),
                             tint = MaterialTheme.colorScheme.primary
@@ -509,7 +500,7 @@ fun PendingAlternativeCard(
                     label = { Text(stringResource(R.string.details_pending_chip)) },
                     leadingIcon = {
                         Icon(
-                            imageVector = Icons.Default.HourglassTop,
+                            painter = painterResource(R.drawable.hourglass),
                             contentDescription = null,
                             modifier = Modifier.size(14.dp)
                         )
@@ -537,7 +528,7 @@ fun PendingAlternativeCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
-                    imageVector = Icons.Default.ThumbUp,
+                    painter = painterResource(R.drawable.thumbs_up),
                     contentDescription = null,
                     modifier = Modifier.size(14.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
@@ -548,7 +539,7 @@ fun PendingAlternativeCard(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Icon(
-                    imageVector = Icons.Default.ThumbDown,
+                    painter = painterResource(R.drawable.thumbs_down),
                     contentDescription = null,
                     modifier = Modifier.size(14.dp),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant

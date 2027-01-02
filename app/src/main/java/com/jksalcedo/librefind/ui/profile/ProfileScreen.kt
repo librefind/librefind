@@ -19,14 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.filled.Cancel
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.FileUpload
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -51,7 +43,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -93,7 +85,7 @@ fun ProfileScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            painter = painterResource(R.drawable.arrow_left),
                             contentDescription = stringResource(R.string.back)
                         )
                     }
@@ -104,7 +96,7 @@ fun ProfileScreen(
                         Box {
                             IconButton(onClick = { menuExpanded = true }) {
                                 Icon(
-                                    Icons.Default.MoreVert,
+                                    painter = painterResource(R.drawable.more_horizontal),
                                     contentDescription = stringResource(R.string.more)
                                 )
                             }
@@ -122,7 +114,7 @@ fun ProfileScreen(
                                     },
                                     leadingIcon = {
                                         Icon(
-                                            Icons.AutoMirrored.Filled.ExitToApp,
+                                            painter = painterResource(R.drawable.log_out),
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.error
                                         )
@@ -252,7 +244,7 @@ private fun ProfileHeader(profile: UserProfile) {
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(
-                    Icons.Default.Person,
+                    painter = painterResource(R.drawable.user),
                     contentDescription = null,
                     modifier = Modifier.size(48.dp),
                     tint = MaterialTheme.colorScheme.onPrimaryContainer
@@ -306,21 +298,21 @@ private fun ProfileStats(profile: UserProfile) {
             StatItem(
                 label = stringResource(R.string.submitted),
                 value = profile.submissionCount.toString(),
-                icon = Icons.Default.FileUpload,
+                iconRes = R.drawable.upload,
                 tint = MaterialTheme.colorScheme.primary
             )
             StatDivider()
             StatItem(
                 label = stringResource(R.string.approved),
                 value = profile.approvedCount.toString(),
-                icon = Icons.Default.CheckCircle,
+                iconRes = R.drawable.circle_check,
                 tint = MaterialTheme.colorScheme.tertiary
             )
             StatDivider()
             StatItem(
                 label = stringResource(R.string.rejected),
                 value = profile.rejectedCount.toString(),
-                icon = Icons.Default.Cancel,
+                iconRes = R.drawable.x,
                 tint = MaterialTheme.colorScheme.error
             )
         }
@@ -339,7 +331,7 @@ private fun StatDivider() {
 private fun StatItem(
     label: String,
     value: String,
-    icon: ImageVector,
+    iconRes: Int,
     tint: Color
 ) {
     Column(
@@ -354,7 +346,12 @@ private fun StatItem(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Spacer(Modifier.width(4.dp))
-            Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp), tint = tint)
+            Icon(
+                painter = painterResource(iconRes),
+                contentDescription = null,
+                modifier = Modifier.size(22.dp),
+                tint = tint
+            )
 
         }
     }

@@ -23,15 +23,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Key
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -67,6 +58,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -240,7 +232,7 @@ fun CommunitySubmissionsScreen(
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
                         Icon(
-                            Icons.AutoMirrored.Filled.ArrowBack,
+                            painter = painterResource(R.drawable.arrow_left),
                             contentDescription = stringResource(R.string.back),
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -252,7 +244,7 @@ fun CommunitySubmissionsScreen(
                     Box {
                         IconButton(onClick = { sortMenuExpanded = true }) {
                             Icon(
-                                Icons.AutoMirrored.Filled.Sort,
+                                painter = painterResource(R.drawable.arrow_up_down),
                                 contentDescription = stringResource(R.string.community_sort),
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -294,7 +286,7 @@ fun CommunitySubmissionsScreen(
 
                     IconButton(onClick = onLeaderboardClick) {
                         Icon(
-                            Icons.Default.EmojiEvents,
+                            painter = painterResource(R.drawable.trophy),
                             contentDescription = stringResource(R.string.community_leaderboard_title),
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -302,7 +294,7 @@ fun CommunitySubmissionsScreen(
 
                     IconButton(onClick = { showInfoDialog = true }) {
                         Icon(
-                            Icons.Default.Info,
+                            painter = painterResource(R.drawable.info),
                             contentDescription = stringResource(R.string.community_info_button),
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -322,12 +314,17 @@ fun CommunitySubmissionsScreen(
                         .fillMaxWidth()
                         .padding(12.dp),
                     placeholder = { Text(stringResource(R.string.dashboard_search_hint)) },
-                    leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+                    leadingIcon = {
+                        Icon(
+                            painter = painterResource(R.drawable.search),
+                            contentDescription = null
+                        )
+                    },
                     trailingIcon = {
                         if (state.searchQuery.isNotEmpty()) {
                             IconButton(onClick = { viewModel.updateSearchQuery("") }) {
                                 Icon(
-                                    Icons.Default.Close,
+                                    painter = painterResource(R.drawable.x),
                                     contentDescription = stringResource(R.string.community_clear)
                                 )
                             }
@@ -424,7 +421,7 @@ fun CommunitySubmissionsScreen(
                                             onClick = { viewModel.setKeyVoteFilter(!state.isKeyVoteFilter) },
                                             leadingIcon = {
                                                 Icon(
-                                                    imageVector = Icons.Default.Key,
+                                                    painter = painterResource(R.drawable.key),
                                                     contentDescription = null,
                                                     modifier = Modifier.size(16.dp)
                                                 )
@@ -534,7 +531,7 @@ fun CommunitySubmissionsScreen(
                     contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 ) {
                     Icon(
-                        Icons.Default.KeyboardArrowUp,
+                        painter = painterResource(R.drawable.arrow_up),
                         contentDescription = stringResource(R.string.back)
                     )
                 }
@@ -587,7 +584,7 @@ fun KeyVoteItem(
                         horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Default.Key,
+                            painter = painterResource(R.drawable.key),
                             contentDescription = null,
                             modifier = Modifier.size(12.dp),
                             tint = MaterialTheme.colorScheme.onPrimaryContainer
@@ -632,7 +629,7 @@ private fun CommunityInfoDialog(onDismiss: () -> Unit) {
         onDismissRequest = onDismiss,
         icon = {
             Icon(
-                Icons.Default.Info,
+                painter = painterResource(R.drawable.info),
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary
             )
